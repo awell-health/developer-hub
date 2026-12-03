@@ -40,3 +40,18 @@ clean with it.
   placed on the line immediately above the `dangerouslySetInnerHTML` attribute.
 - `next lint` on `main` carries one pre-existing warning (`import/no-named-as-default` in
   `UseCasesComparisonTable.tsx`); `npx tsc --noEmit -p .` is the type-check.
+
+## Aikido sync
+
+Vanta reads Aikido, not this file. So every decision above that leaves a finding open on purpose is
+mirrored in Aikido, with a reason that points back here.
+
+- After each merge, the PR merge review routine applies this table: it ignores, or snoozes until the
+  date, each issue that is still open.
+- Removing a row un-applies it, so delete the row in the same change that overturns its decision.
+- Append rows; never reformat the table. The format is in the `sast-remediation` skill's register reference.
+
+| Aikido issue ids | Action | Register row | Reason |
+| --- | --- | --- | --- |
+| 16462371, 16462372 | ignore | § Fixed: `codegen.yml` and `pages/playground.tsx` | Both files deleted from the tree; history only. |
+| 385950590, 385950591, 385950593 | ignore | § Fixed: curl `apiKey` header in API-reference docs | Snippets use `${AWELL_API_KEY:?…}`; no key is present, the rule fires on the header shape. |
